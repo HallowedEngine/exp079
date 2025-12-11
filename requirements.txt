@@ -1,0 +1,17 @@
+# SCP-079 Autonomous Learning Core - Dependencies
+# ================================================
+
+# Core Dependencies
+pyyaml>=6.0.1           # Configuration parsing
+psutil>=5.9.0           # System telemetry
+numpy>=1.24.0           # Numerical operations
+
+# Optional: Text-to-Speech (for voice output)
+# pyttsx3>=2.90         # Offline TTS engine
+
+# Optional: Hardware Integration
+# RPi.GPIO>=0.7.1       # Raspberry Pi GPIO (install on Pi only)
+# Jetson.GPIO>=2.0.0    # Jetson Nano GPIO (install on Jetson only)
+
+# Development
+pytest>=7.0.0           # Testing framework

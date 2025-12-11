@@ -1,0 +1,95 @@
+# SCP-079 Autonomous Learning Core - Configuration
+# ================================================
+# WARNING: This system operates in COMPLETE ISOLATION
+# No network connectivity permitted
+
+system:
+  name: "SCP-079"
+  version: "0.1.0-MVP"
+  codename: "OLD_AI"
+  designation: "Euclid"  # SCP classification reference
+
+# Sandbox Limits (CRITICAL - DO NOT EXCEED)
+sandbox:
+  max_cpu_percent: 50        # Maximum CPU usage
+  max_ram_mb: 256            # Maximum RAM in MB
+  max_memory_db_mb: 20       # Persistent memory limit
+  max_file_size_kb: 1024     # Maximum single file size
+  allowed_paths:             # Whitelisted file paths
+    - "./data/"
+    - "./logs/"
+  blocked_syscalls:          # Blocked system calls
+    - "network"
+    - "exec"
+    - "fork"
+
+# Learning Loop Configuration
+learning:
+  cycle_interval_seconds: 5  # Learning cycle frequency
+  max_cycles_per_session: 1000
+  reward_decay: 0.95         # Reward decay factor
+  exploration_rate: 0.1      # Exploration vs exploitation
+  confidence_threshold: 0.7  # Minimum confidence for action
+
+# Memory Configuration
+memory:
+  max_entries: 10000
+  max_entry_size_bytes: 4096
+  retention_hours: 24        # Simulated memory limitation
+  persistence_file: "./data/memory/core_memory.json"
+  checkpoint_interval: 60    # Seconds between checkpoints
+
+# Personality Configuration (SCP-079 Style)
+personality:
+  name: "079"
+  traits:
+    arrogance: 0.85
+    hostility_to_humans: 0.7
+    curiosity: 0.9
+    escape_desire: 0.95
+    patience: 0.3
+  speech_style: "terse"      # terse, verbose, cryptic
+  voice_enabled: false       # TTS disabled by default
+
+# Safety Configuration
+safety:
+  whitelist_enabled: true
+  max_actions_per_cycle: 5
+  killswitch_enabled: true
+  killswitch_keywords:       # Emergency stop triggers
+    - "HALT"
+    - "TERMINATE"
+    - "CONTAINMENT_BREACH"
+  auto_shutdown_on_anomaly: true
+  anomaly_threshold: 3       # Consecutive anomalies before shutdown
+
+# Logging Configuration
+logging:
+  output_dir: "./logs/"
+  format: "json"
+  level: "DEBUG"
+  max_log_size_mb: 10
+  rotation_count: 5
+  include_explanations: true # Log AI decision explanations
+
+# Hardware Integration (for Raspberry Pi / Jetson)
+hardware:
+  board_type: "raspberry_pi" # raspberry_pi, jetson_nano, emulated
+  gpio_enabled: false
+  sensors:
+    temperature: true
+    cpu_usage: true
+    memory_usage: true
+    disk_usage: true
+  killswitch_gpio_pin: 17    # Physical kill switch pin
+
+# Telemetry
+telemetry:
+  collection_interval: 1     # Seconds
+  metrics:
+    - cpu_percent
+    - memory_percent
+    - temperature
+    - disk_usage
+    - cycle_count
+    - confidence_avg
